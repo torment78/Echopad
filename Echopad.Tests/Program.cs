@@ -26,11 +26,13 @@ static partial class Program
             var bindingErrors=new StringWriter();
             PresentationTraceSources.DataBindingSource.Listeners.Add(new TextWriterTraceListener(bindingErrors));
             PresentationTraceSources.DataBindingSource.Switch.Level=SourceLevels.Error;
-            var app=new Echopad.App.App();app.InitializeComponent();app.ShutdownMode=ShutdownMode.OnExplicitShutdown;
+            var app=new RegressionApplication();app.InitializeComponent();app.ShutdownMode=ShutdownMode.OnExplicitShutdown;
             var dir=Path.Combine(AppContext.BaseDirectory,"test-data",Guid.NewGuid().ToString("N"));
             var settings=new SettingsService(dir);
             MigrationChecks(Path.Combine(dir, "migration-fixtures"));
             DesktopChecks(Path.Combine(dir, "desktop-fixtures"));
+            Check(ReferenceEquals(Application.Current, app) && app.ShutdownMode == ShutdownMode.OnExplicitShutdown && app.Windows.Count == 0,
+                "regression host stays isolated from production startup and the running EchoPad instance");
             var devices=new Devices();
             UpdateChecks();
             InstallerUpdateChecks(Path.Combine(dir, "update-fixtures")).GetAwaiter().GetResult();

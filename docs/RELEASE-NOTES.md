@@ -17,7 +17,7 @@ The existing startup/tray controls, dark branded installer, local/VBAN routing, 
 
 ## Validation
 
-**186 Windows Release regression checks pass**, including every absolute CC position, both sweep directions, midpoint behavior, reversed ranges, repeated-value stability, short clips, exact endpoints, 10 ms nudges, saved-binding compatibility, native MIDI Learn callbacks, channel isolation, profile persistence, modal input blocking, monitor-preview dispatch and persistent selection after playback-ended callbacks.
+**187 Windows Release regression checks pass**, including every absolute CC position, both sweep directions, midpoint behavior, reversed ranges, repeated-value stability, short clips, exact endpoints, 10 ms nudges, saved-binding compatibility, native MIDI Learn callbacks, channel isolation, profile persistence, modal input blocking, monitor-preview dispatch and persistent selection after playback-ended callbacks.
 
 The suite also covers rolling capture, WAV export, waveform loading, copy gestures, hotkeys and MIDI thresholds, profile linking, startup/tray lifecycle, data migration, PNG rendering, installer downloads and WPF settings layout. Audio and MIDI are simulated in automated tests; the requested absolute CC behavior was separately confirmed in a manual controller test before packaging. A real installation over personal saved data and every possible hardware configuration are not covered by these checks.
 
