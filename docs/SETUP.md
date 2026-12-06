@@ -1,6 +1,6 @@
 # EchoPad setup and menu guide
 
-This guide covers **1.1.0-dev.20260929.3 — Unsigned Dev Release**. Menu examples are renders of the real WPF controls using test settings; device names and meter levels are simulated. The trim section uses a screenshot supplied from a running EchoPad session. The orange update image demonstrates the available-update state.
+This guide covers **1.1.0-dev.20261206.2 — Unsigned Dev Release**. Menu examples are renders of the real WPF controls using test settings; device names and meter levels are simulated. The trim section uses a screenshot supplied from a running EchoPad session. The orange update image demonstrates the available-update state.
 
 ## Windows startup and tray
 
@@ -55,7 +55,17 @@ Click a binding field or **Learn** to assign a control. **×** clears it. Keyboa
 
 The page contains Toggle Edit mode, Open settings, Select trim IN, Select trim OUT, and positive/negative 10 ms trim nudges. Trim actions affect the last selected pad in Edit mode.
 
-MIDI Learn accepts notes and CC controls. A CC activates when it crosses the learned threshold; keeping it above that threshold does not repeatedly trigger it. Dropping below the threshold allows another press. The binding display hides raw diagnostic suffixes to keep the control readable.
+For shortcut buttons, MIDI Learn accepts notes and CC controls. A CC activates when it crosses the learned threshold; keeping it above that threshold does not repeatedly trigger it. Dropping below the threshold allows another press. The binding display hides raw diagnostic suffixes to keep the control readable.
+
+### Absolute MIDI trim IN and OUT
+
+![MIDI trim controls](images/current/settings-Rotary.png)
+
+The two MIDI-only controls at the bottom of Shortcuts assign separate absolute CC knobs to IN and OUT. Click **Learn**, move a knob, and choose **Use control**. The dialog displays its MIDI channel, CC number and live decimal/hex value; **Reverse direction** mirrors the range.
+
+In Edit mode, press a loaded pad on your MIDI controller to select and preview it through the monitor. Its cyan-white outer outline remains after playback stops. Both knobs follow that selected pad, including selection by mouse or keyboard.
+
+**0–127 (00–7F)** maps continuously across the clip, with no direction change at the midpoint. Values round to 10 ms; 128 positions across a 15-second clip are roughly 118 ms apart, so use the existing ±10 ms nudges for finer adjustment. IN cannot cross OUT, and OUT cannot exceed the clip duration. See the [MIDI trim guide](ROTARY-TRIM.md) for details and examples.
 
 ## Audio folders
 

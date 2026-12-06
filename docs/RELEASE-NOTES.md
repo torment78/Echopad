@@ -1,63 +1,35 @@
 # Unsigned Dev Release
 
-Version: **1.1.0-dev.20260929.3** · Windows x64 · Prerelease
+Version: **1.1.0-dev.20261206.2** · Windows x64 · Prerelease
 
 ## Changes
 
-- New **General** settings tab with independent Start with Windows, Open to tray, Close to tray and Minimize to tray switches. All default off.
-- Tray menu with Open EchoPad, Settings and Exit EchoPad; double-click restores the window. Repeated manual launches open the existing instance.
-- Hidden startup initializes audio, MIDI and rolling capture. Hiding the window no longer tears down those services. Actual exit waits for pending capture saves, without waiting for playing clips to finish. Updates and Windows shutdown bypass close-to-tray.
-- Startup is registered for the current Windows user, with a quoted executable path that refreshes after relocation. Turning the option off removes the entry; uninstall removes a matching entry for the uninstalling user.
-- Dark installer follows Throttle, VBAN Stream and VBAN Plug: larger modern wizard, EchoPad portrait waveform artwork, ElkaSoft logo and updated welcome/finish text. Existing application appearance controls remain unchanged.
-- Updated settings illustrations include the General tab. Tray construction preserves the host's async context.
+- Separate **Trim IN** and **Trim OUT** MIDI controls in **Settings → Shortcuts**. Each control uses an absolute CC knob and needs no keyboard binding or endpoint-selection button.
+- One continuous **0–127 (00–7F)** range across the full clip. The midpoint is an ordinary position; movement does not change direction there. Repeated values stay at the same position.
+- Simplified **Learn** captures the MIDI channel and CC number on the first message, including zero, and displays live decimal/hex values. **Reverse direction** mirrors the range. Existing saved rotary assignments are retained.
+- Positions round to **10 ms**, with exact clip boundaries preserved. A 15-second clip has about 118 ms between CC positions; the existing **±10 ms nudge** shortcuts provide fine adjustment.
+- Trim stops at the clip boundaries, and IN/OUT cannot cross. The minimum retained clip is 1 ms.
+- In Edit mode, pressing a MIDI pad selects it and previews it through the monitor. A persistent **cyan-white outer outline** keeps the selected pad visible after playback stops. Both trim knobs follow that selection; mouse and keyboard pad activation select it too.
+- Leaving Edit mode hides the outline and disables rotary trimming. Changing profiles clears the old selection. Trim changes save to the pad and active profile; the control assignments remain global.
+- Updated illustrated guides cover the new shortcut cards, Learn dialog and pad selection.
 
-Also included from the preceding development builds:
-
-- Installer now defaults to `C:\Program Files\ElkaSoft\EchoPad`, including upgrades from the old installation folder.
-- Writable data now lives in `%LOCALAPPDATA%\ElkaSoft\EchoPad`. First launch copies older settings, profiles, pad images and captures, rewrites imported media references, and keeps originals. Existing destination settings win; conflicting media are retained under distinct names. Failed migrations report an error and can be retried.
-- Matching portrait/landscape waveform graphics retain the pad-icon design, with a 373,410-byte horizontal preview. Artwork ships in the repository and application packages.
-- The installer preserves old custom install locations for data discovery. The application migrates as the Windows user who launches it.
-- Settings can now download the matching installer, show progress/cancellation, verify its SHA-256 and size, save settings and wait for pending captures, launch the installer and close EchoPad. Failed downloads, canceled Windows prompts and failed launches keep the app open. Older builds need one manual installation to gain this workflow.
-
-The following interface changes from the previous development build are also included:
-
-- Eight settings tabs: General, Audio routing, MIDI & colors, Shortcuts, Audio folders, Profiles, Appearance and Updates.
-- Local/VBAN cards with on/off controls and separate vertical input meters.
-- Clearer whole-pad loaded and playing colors, brighter rings and centered names.
-- Rounded global sliders for loaded fill, playing fill and outline strength, plus hue wheels and palette pickers.
-- Profile names/search, dark Shift-click selection, and profile configuration inside Settings.
-- Readable Ctrl/Shift/Alt hotkeys, corrected CC threshold/release behavior and restored trim bindings.
-- Ctrl-click copy to multiple pads, with selection cleared when Ctrl is released or the gesture is canceled.
-- Pad editor tabs for routing/triggers, MIDI LED feedback and graphics; waveform/trim/gain remain above them.
-- Separate stopped/playing PNGs, opacity, Fit and centered Crop. Imported PNGs are retained in the EchoPad data folder.
-- Manual GitHub update checks with an orange available-update button, release name/version and a browser link.
-- Waveform loading now reads WPF dimensions on the UI thread and ignores obsolete asynchronous results.
-- Updated illustrated documentation with actual WPF menu renders.
-
-The normal 15-second capture and playback workflow remains in place. VST endpoint support is not included.
+The existing startup/tray controls, dark branded installer, local/VBAN routing, 15-second rolling capture, profile switching, PNG pad artwork and installer updater remain included. This is the normal EchoPad application; VST endpoints are separate future work.
 
 ## Validation
 
-The Windows Release regression harness passes **141 checks**, including:
+**187 Windows Release regression checks pass**, including every absolute CC position, both sweep directions, midpoint behavior, reversed ranges, repeated-value stability, short clips, exact endpoints, 10 ms nudges, saved-binding compatibility, native MIDI Learn callbacks, channel isolation, profile persistence, modal input blocking, monitor-preview dispatch and persistent selection after playback-ended callbacks.
 
-- Startup registration and relocation, defaults and persistence, profile independence, failed registration preserving saved settings, single-instance activation, native icon loading, tray restore/minimize/close/explicit exit, capture-save waits and update shutdown bypass.
-- 17 migration checks: legacy layouts, source priority, named/active profiles, recordings, both PNG states, Unicode, trim/routing/bindings, preservation of originals and newer destination data, external-path preservation, collision handling, one-time behavior, and failure/retry safety.
-- 15-second buffer ordering and PCM WAV export.
-- Real asynchronous waveform loading in an offscreen WPF host.
-- Ctrl-copy lifecycle and target-routing preservation.
-- Modifier chords, MIDI CC edge/release behavior and profile linking/persistence.
-- VBAN monitor preview framing and pause/stop through localhost UDP.
-- PNG import validation, managed-copy persistence, profile storage, Fit/Crop, opacity and rounded clipping.
-- Update version ordering, development/stable channels, malformed/offline/rate-limited feeds and available-update UI.
-- Installer asset selection, URL/size/hash validation, progress, successful handoff ordering, corrupted/truncated/oversized downloads, cancellation, foreign redirects, HTTP errors, save failure and canceled/failed installer launches.
-- Rendering every settings/pad tab, compact layout checks and no WPF binding errors.
-
-UI examples use generated pad artwork and simulated devices/meter levels; the trim illustration is a supplied screenshot from a running EchoPad session. The native tray resource loads in a smoke check, and window lifecycle tests use an injected tray backend. Startup tests use a fake registry store. A real Windows sign-in and live tray interaction are not part of the automated checks. Physical audio interfaces, real MIDI controllers and a remote VBAN receiver still require a user audition.
-
-Both the installer and a non-installing branding preview compile. The live wizard layout has not been visually verified; the shipped portrait artwork and rendered settings pages were visually reviewed.
+The suite also covers rolling capture, WAV export, waveform loading, copy gestures, hotkeys and MIDI thresholds, profile linking, startup/tray lifecycle, data migration, PNG rendering, installer downloads and WPF settings layout. Audio and MIDI are simulated in automated tests; the requested absolute CC behavior was separately confirmed in a manual controller test before packaging. A real installation over personal saved data and every possible hardware configuration are not covered by these checks.
 
 ## Downloads and signing
 
-The self-contained Windows x64 ZIP includes the runtime, illustrated guide and promotional graphics. Extract the whole ZIP before launching `Echopad.App.exe`. The installer installs the same application payload. SHA-256 checksums accompany the assets. The installer is compiled, migration uses isolated fixtures, and launcher success/cancellation is simulated; a real installation over personal saved data is not part of the automated checks.
+- **Unsigned Setup EXE:** self-contained Windows x64 installer with the dark EchoPad waveform artwork. Default installation folder: `C:\Program Files\ElkaSoft\EchoPad`.
+- **Windows x64 unsigned ZIP:** extract the complete ZIP before running `Echopad.App.exe`. Includes the runtime, illustrated guides and promotional graphics.
+- **Graphics ZIP:** portrait and landscape artwork, horizontal preview and reference icon.
+- **SHA256SUMS.txt:** checksums for all three downloadable packages.
 
-This is an **unsigned development build**. Code signing will be added to a future release. It shares the normal EchoPad settings/profile directory; see [backup and data locations](SETUP.md#saved-data-and-backups).
+This is an **unsigned development prerelease**. Signing is planned for a future release. Settings, profiles, imported PNGs and captures use `%LOCALAPPDATA%\ElkaSoft\EchoPad`. Older saves are migrated with originals retained. ZIP and installed builds share this user-data folder.
+
+Development builds can find this version through **Settings → Updates → Check for updates**. Supported versions offer a verified installer download, save settings, close EchoPad and launch Setup. Stable builds continue to check the stable release channel.
+
+See the [illustrated setup guide](SETUP.md), [MIDI trim guide](ROTARY-TRIM.md) and [backup/data locations](SETUP.md#saved-data-and-backups).
