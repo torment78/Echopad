@@ -100,11 +100,7 @@ public partial class MainWindow
         if (action == 1) { _activeTrimTarget = ActiveTrimTarget.End; return; }
         var pad = TryGetLastActivatedPad();
         if (pad == null || string.IsNullOrWhiteSpace(pad.ClipPath) || _activeTrimTarget == ActiveTrimTarget.None) return;
-        int duration = (int)pad.ClipDuration.TotalMilliseconds;
-        int end = pad.EndMs > 0 ? pad.EndMs : duration;
-        int delta = action == 2 ? 10 : -10;
-        if (_activeTrimTarget == ActiveTrimTarget.Start) pad.StartMs = Math.Clamp(pad.StartMs + delta, 0, Math.Max(0, end - 1));
-        else pad.EndMs = Math.Clamp(end + delta, Math.Min(duration, pad.StartMs + 1), duration);
-        PersistKeyboardTrim(pad);
+        if (PadTrimAdjustment.Apply(pad, _activeTrimTarget == ActiveTrimTarget.Start, action == 2 ? 1 : -1))
+            PersistKeyboardTrim(pad);
     }
 }

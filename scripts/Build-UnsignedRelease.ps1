@@ -1,5 +1,5 @@
 param(
-    [string]$Version = '1.1.0-dev.20260929.3',
+    [string]$Version = '1.1.0-dev.20261206.2',
     [switch]$SkipInstaller
 )
 $ErrorActionPreference = 'Stop'

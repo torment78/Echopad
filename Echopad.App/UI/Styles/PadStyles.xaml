@@ -397,9 +397,18 @@
                             </Border.Background>
                         </Border>
 
+                        <!-- Selection stays visible independently of playback and copy colors. -->
+                        <Border x:Name="TrimSelectionContrast" Margin="-4" CornerRadius="18" BorderThickness="6"
+                                BorderBrush="#FF0B1D24" Opacity="0" IsHitTestVisible="False"/>
+                        <Border x:Name="TrimSelectionRing" Margin="-3" CornerRadius="17" BorderThickness="3"
+                                BorderBrush="#FFA9F4FF" Opacity="0" IsHitTestVisible="False"/>
                     </Grid>
 
                     <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding IsTrimSelected}" Value="True">
+                            <Setter TargetName="TrimSelectionContrast" Property="Opacity" Value="1"/>
+                            <Setter TargetName="TrimSelectionRing" Property="Opacity" Value="1"/>
+                        </DataTrigger>
 
                         <!-- Show edit overlay only in edit mode -->
                         <DataTrigger Binding="{Binding DataContext.IsEditMode, RelativeSource={RelativeSource AncestorType=Window}}"

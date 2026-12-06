@@ -81,6 +81,11 @@ public sealed partial class SettingsViewModel : IDisposable
     public void Dispose() { _autoSaveTimer.Stop(); }
     public bool ValidateSettings(out string error)
     {
+        foreach (var rotary in new[] { Settings.TrimInRotary, Settings.TrimOutRotary })
+            if (!string.IsNullOrWhiteSpace(rotary.Binding) && !rotary.TryGetControl(out _, out _))
+            { error = "Shortcuts: relearn the invalid rotary CC binding."; return false; }
+        if (Settings.TrimInRotary.TryGetControl(out int ch, out int cc) && Settings.TrimOutRotary.Matches(ch, cc))
+        { error = "Shortcuts: Trim IN and OUT must use different MIDI controls."; return false; }
         foreach (var r in Routes) if (r.VbanEnabled)
         {
             if (!System.Net.IPAddress.TryParse(r.RemoteIp, out _)) { error = r.Title + ": enter a valid VBAN IP address."; return false; }

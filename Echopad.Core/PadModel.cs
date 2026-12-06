@@ -155,6 +155,12 @@ namespace Echopad.Core
         // Visual state markers used by controller
         // ======================================================
         private ClipMod _clipMod = ClipMod.None;
+        private bool _isTrimSelected;
+        public bool IsTrimSelected
+        {
+            get => _isTrimSelected;
+            set { if (_isTrimSelected == value) return; _isTrimSelected = value; OnPropertyChanged(); }
+        }
         public ClipMod ClipMod
         {
             get => _clipMod;

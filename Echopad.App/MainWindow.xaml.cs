@@ -30,7 +30,7 @@ namespace Echopad.App
         // AUDIO
         // =====================================================
         // OLD:
-        private readonly Echopad.Audio.IAudioEngine _audio = new Echopad.Audio.AudioEngine();
+        private readonly Echopad.Audio.IAudioEngine _audio;
         // NEW: MainWindowViewModel
         public bool IsPadsInputEnabled => !Echopad.App.Services.UiInputBlocker.IsBlocked;
         // =====================================================
@@ -197,8 +197,9 @@ namespace Echopad.App
 
         public MainWindow() : this(new SettingsService()) { }
 
-        public MainWindow(SettingsService settingsService)
+        public MainWindow(SettingsService settingsService, IAudioEngine? audio = null)
         {
+            _audio = audio ?? new AudioEngine();
             _settingsService = settingsService;
             InitializeComponent();
             _audio.PadPlaybackEnded += padIndex =>
@@ -535,6 +536,7 @@ namespace Echopad.App
 
             if (DataContext is MainViewModel vm)
                 _controller.SetEditMode(vm.IsEditMode);
+            RefreshTrimSelection();
         }
 
         // =====================================================
@@ -688,6 +690,7 @@ namespace Echopad.App
             _midiOut = null;
 
             _pendingMidiLearn = null;
+            _pendingRotaryLearn = null;
             _ccEdges.Clear();
             _profileMidiModifierHeld = false;
         }
@@ -782,6 +785,17 @@ namespace Echopad.App
             {
                 var ev = e.MidiEvent;
                 if (ev == null) return;
+                var rotaryLearn = _pendingRotaryLearn;
+                if (rotaryLearn != null)
+                {
+                    if (ev is ControlChangeEvent rotaryCc)
+                        Dispatcher.BeginInvoke(() =>
+                        {
+                            if (_pendingRotaryLearn == rotaryLearn)
+                                rotaryLearn(rotaryCc.Channel, (int)rotaryCc.Controller, rotaryCc.ControllerValue);
+                        });
+                    return;
+                }
                 // NEW: block feedback-loop MIDI (LED echoes, etc.)
                 if (DateTime.UtcNow < _ignoreMidiUntilUtc && _pendingMidiLearn == null)
                 {
@@ -1079,6 +1093,7 @@ namespace Echopad.App
         {
             if (ev is ControlChangeEvent controller) _ccEdges.Observe(controller.Channel, (int)controller.Controller, controller.ControllerValue);
             if (UiInputBlocker.IsBlocked) return;
+            if (TryHandleTrimRotary(ev)) return;
             // NEW: profile switching (modifier + slot)
             if (TryHandleProfileMidiSwitch(ev))
                 return;
@@ -1375,6 +1390,8 @@ namespace Echopad.App
 
             if (newIndex == ActiveProfileIndex)
                 return;
+
+            ClearTrimSelection();
 
             try
             {
@@ -2174,6 +2191,7 @@ namespace Echopad.App
         {
             if (padIndex < 1 || padIndex > 16) return;
             _lastActivatedPadIndex = padIndex;
+            RefreshTrimSelection();
         }
 
         private PadModel? TryGetLastActivatedPad()

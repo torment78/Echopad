@@ -298,7 +298,7 @@
         </ScrollViewer>
       </TabItem>
       <TabItem Header="Shortcuts" Tag="Shortcuts">
-        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <ScrollViewer x:Name="ShortcutsScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
           <StackPanel Margin="24">
             <StackPanel Margin="0,0,0,24">
               <TextBlock Text="Global shortcuts" FontSize="25" FontWeight="SemiBold"/>
@@ -424,7 +424,31 @@
                 </Grid>
               </StackPanel>
             </Border>
-            <TextBlock Text="Trim actions affect the last selected pad in Edit mode. Hold Ctrl and click a source pad, then target pads, to copy its clip, name, gain and trim. Release Ctrl to finish." Style="{StaticResource Hint}"/>
+            <Border Style="{StaticResource Card}">
+              <StackPanel>
+                <TextBlock Text="Trim IN · MIDI rotary" FontSize="16" FontWeight="SemiBold"/>
+                <TextBlock Text="Set the start point with an absolute CC knob. The full turn covers the clip from beginning to end." Style="{StaticResource Hint}" Margin="0,6,0,14"/>
+                <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="24"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                  <StackPanel><TextBlock Text="MIDI control" Style="{StaticResource FieldLabel}"/><local:BindingEditor Kind="RotaryIn" Text="{Binding MidiBindTrimInRotary}"/></StackPanel>
+                  <StackPanel Grid.Column="2"><TextBlock Text="Absolute CC · 0–127 (00–7F)" Style="{StaticResource FieldLabel}"/><TextBlock Text="One continuous range · no midpoint split" Style="{StaticResource Hint}" Margin="0,6,0,0"/></StackPanel>
+                </Grid>
+                <CheckBox Content="Reverse direction" IsChecked="{Binding TrimInRotaryReverse}" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,12,0,0"/>
+              </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}">
+              <StackPanel>
+                <TextBlock Text="Trim OUT · MIDI rotary" FontSize="16" FontWeight="SemiBold"/>
+                <TextBlock Text="Set the end point with an absolute CC knob. Each control moves its endpoint directly." Style="{StaticResource Hint}" Margin="0,6,0,14"/>
+                <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="24"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                  <StackPanel><TextBlock Text="MIDI control" Style="{StaticResource FieldLabel}"/><local:BindingEditor Kind="RotaryOut" Text="{Binding MidiBindTrimOutRotary}"/></StackPanel>
+                  <StackPanel Grid.Column="2"><TextBlock Text="Absolute CC · 0–127 (00–7F)" Style="{StaticResource FieldLabel}"/><TextBlock Text="One continuous range · no midpoint split" Style="{StaticResource Hint}" Margin="0,6,0,0"/></StackPanel>
+                </Grid>
+                <CheckBox Content="Reverse direction" IsChecked="{Binding TrimOutRotaryReverse}" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,12,0,0"/>
+              </StackPanel>
+            </Border>
+            <TextBlock Text="CC positions are rounded to 10 ms and stop at the trim limits. A 15-second clip has about 118 ms between CC positions; use the ±10 ms nudge shortcuts for finer adjustment." Style="{StaticResource Hint}" Margin="0,0,0,8"/>
+            <TextBlock Text="In Edit mode, press a MIDI pad or click it to select and preview it. The cyan-white outline stays on the selected pad after playback stops; both rotaries follow it. Trim stops at the clip limits, and IN cannot cross OUT. No keyboard binding is needed for the rotaries." Style="{StaticResource Hint}"/>
+            <TextBlock Text="Hold Ctrl and click a source pad, then target pads, to copy its clip, name, gain and trim. Release Ctrl to finish." Style="{StaticResource Hint}" Margin="0,8,0,0"/>
           </StackPanel>
         </ScrollViewer>
       </TabItem>

@@ -32,6 +32,20 @@ public partial class SettingsWindow : Window
         Closed += (_, _) => { CancelMidiLearn(); _meterTimer.Stop(); _vm.Saved -= Apply; _vm.Dispose(); _inputBlock?.Dispose(); };
     }
     private void Apply() { if (Owner is MainWindow main) main.ApplySettingsLive(); }
+    public void StartRotaryLearn(bool trimIn)
+    {
+        CancelMidiLearn();
+        if (!Commit()) return;
+        if (Owner is not MainWindow main || !main.HasMidiInput)
+        { MessageBox.Show(this, "Select an available MIDI input on the MIDI & colors tab first.", "MIDI input"); return; }
+        var dialog = new RotaryLearnWindow(main) { Owner = this };
+        if (dialog.ShowDialog() != true || dialog.Result is not { } result) return;
+        var other = trimIn ? _vm.Settings.TrimOutRotary : _vm.Settings.TrimInRotary;
+        if (result.TryGetControl(out int ch, out int cc) && other.Matches(ch, cc))
+        { MessageBox.Show(this, "Trim IN and OUT need different MIDI controls. This control is already assigned to the other endpoint.", "Rotary already assigned"); return; }
+        if (trimIn) { _vm.MidiBindTrimInRotary = result.Binding; _vm.TrimInRotaryReverse = result.Reverse; }
+        else { _vm.MidiBindTrimOutRotary = result.Binding; _vm.TrimOutRotaryReverse = result.Reverse; }
+    }
     public void StartMidiLearn(BindingEditor editor)
     {
         bool same = ReferenceEquals(_learning, editor); CancelMidiLearn(); if (same) return;

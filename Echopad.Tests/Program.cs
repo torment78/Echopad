@@ -36,6 +36,7 @@ static partial class Program
             InstallerUpdateChecks(Path.Combine(dir, "update-fixtures")).GetAwaiter().GetResult();
             GraphicsChecks(settings);
             CaptureAndWaveformChecks(settings);
+            RotaryChecks(Path.Combine(dir, "rotary-fixtures"));
             CopyChecks();
             Check(HotkeyTextBuilder.Build(Key.F1,ModifierKeys.Control|ModifierKeys.Shift)=="Ctrl+Shift+F1","Ctrl+Shift chord");
             Check(HotkeyTextBuilder.Build(Key.A,ModifierKeys.Control|ModifierKeys.Alt)=="Ctrl+Alt+A","Ctrl+Alt chord");

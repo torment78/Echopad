@@ -15,6 +15,7 @@ public partial class BindingEditor : UserControl
     private void Learn_Click(object sender, RoutedEventArgs e) => Learn();
     private void Learn()
     {
+        if (Kind is "RotaryIn" or "RotaryOut") { (Window.GetWindow(this) as SettingsWindow)?.StartRotaryLearn(Kind == "RotaryIn"); return; }
         if (Kind == "Midi") { (Window.GetWindow(this) as SettingsWindow)?.StartMidiLearn(this); return; }
         var capture = new HotkeyCaptureWindow(Text, Kind == "Modifiers") { Owner = Window.GetWindow(this) };
         if (capture.ShowDialog() == true) SetCurrentValue(TextProperty, capture.HotkeyText);

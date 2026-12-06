@@ -7,7 +7,7 @@
 #define MyAppURL         "https://github.com/torment78/Echopad"
 #define MyAppExeName     "Echopad.App.exe"
 #ifndef MyAppVersion
-  #define MyAppVersion "1.1.0-dev.20260929.3"
+  #define MyAppVersion "1.1.0-dev.20261206.2"
 #endif
 #ifndef AppBuildDir
   #define AppBuildDir SourcePath + "\..\artifacts\publish"

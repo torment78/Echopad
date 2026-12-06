@@ -56,6 +56,8 @@ namespace Echopad.Core
         public string? MidiBindTrimSelectOut { get; set; }
         public string? MidiBindTrimNudgePlus { get; set; }
         public string? MidiBindTrimNudgeMinus { get; set; }
+        public MidiRotarySettings TrimInRotary { get; set; } = new();
+        public MidiRotarySettings TrimOutRotary { get; set; } = new();
 
         public int MidiArmedInput1Value { get; set; } = 38; // pink-ish
         public int MidiArmedInput2Value { get; set; } = 48; // blue-ish
@@ -84,6 +86,8 @@ namespace Echopad.Core
         {
             Appearance ??= new();
             Desktop ??= new();
+            TrimInRotary ??= new();
+            TrimOutRotary ??= new();
             // -------- Inputs --------
             if (Input1 == null) Input1 = new InputEndpointSettings();
             if (Input2 == null) Input2 = new InputEndpointSettings();
